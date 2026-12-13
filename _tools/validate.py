@@ -247,7 +247,7 @@ def main():
                 fail(page, "no Smart App Banner after release")
             for link in store_links:
                 link = html.unescape(link)
-                if "ct=web-" not in link or (state.get("provider_token") and f"pt={state['provider_token']}" not in link):
+                if "ct=" not in link or "pt=127986706" not in link:
                     fail(page, f"App Store link without campaign codes: {link}")
         else:
             if banner:

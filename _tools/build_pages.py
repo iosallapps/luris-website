@@ -192,8 +192,20 @@ CSP = ("default-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'se
        "media-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; "
        "upgrade-insecure-requests")
 
-# App Store campaign codes, one per placement (App Analytics > Acquisition > Campaigns).
-CAMPAIGNS = ("web-header", "web-hero", "web-final", "web-footer", "web-qr", "web-support")
+# App Store campaign tracking (App Analytics > Acquisition > Campaigns): provider token of the
+# account and one campaign per page and language, <page>-<lang>, with -hero, -cta and -qr only
+# for the extra buttons on the home page. Lowercase ASCII, at most 40 characters.
+PROVIDER_TOKEN = "127986706"
+CAMPAIGN_MAX = 40
+
+
+def page_campaign(page, suffix=""):
+    """home-en, support-ro, privacy-en, 404, home-ro-hero ... for a key of PAGES."""
+    info = PAGES[page]
+    name = page.split("/")[-1].removesuffix(".html")
+    name = "home" if name == "index" else name
+    campaign = name if name == "404" else f"{name}-{info['lang']}"
+    return campaign + suffix
 
 # Apple's trademark list (apple.com/legal/intellectual-property/trademark/appletmlist.html,
 # checked 18 September 2026). The footer credits only the marks a page actually uses.
@@ -222,12 +234,9 @@ def load_state():
 
 
 def store_link(state, campaign):
-    assert campaign in CAMPAIGNS, campaign
-    query = []
-    if state.get("provider_token"):
-        query.append(f"pt={state['provider_token']}")
-    query += [f"ct={campaign}", "mt=8"]
-    return f"https://apps.apple.com/app/id{APP_ID}?" + "&".join(query)
+    assert re.fullmatch(r"[a-z0-9-]{1,%d}" % CAMPAIGN_MAX, campaign), campaign
+    query = [f"pt={PROVIDER_TOKEN}", f"ct={campaign}", "mt=8"]
+    return f"https://apps.apple.com/app/apple-store/id{APP_ID}?" + "&".join(query)
 
 
 def esc(text):
@@ -379,7 +388,7 @@ def header(state, page):
     t = T[lang]
     p = t["prefix"]
     current = ' aria-current="page"' if nav == "support" else ""
-    campaign = "web-support" if nav == "support" else "web-header"
+    campaign = page_campaign(page)
     if state["released"]:
         cta = (f'<a class="btn btn-primary btn-small" href="{esc(store_link(state, campaign))}" '
                f'aria-label="{esc(t["get_aria"])}">{t["get"]}</a>')
@@ -404,12 +413,12 @@ def header(state, page):
     )
 
 
-def qr_tile(state, lang="en"):
+def qr_tile(state, campaign, lang="en"):
     t = T[lang]
     sys.path.insert(0, os.path.join(HERE, "vendor"))
     import segno  # noqa: E402  (vendored)
 
-    code = segno.make(store_link(state, "web-qr"), error="m", micro=False)
+    code = segno.make(store_link(state, campaign + "-qr"), error="m", micro=False)
     matrix = [list(row) for row in code.matrix]
     size = len(matrix)
     quiet = 4
@@ -459,19 +468,19 @@ def store_state(state, campaign, indent, button, lang="en"):
         f'{pad}<div class="store-state">\n'
         f'{pad}    <div class="store-row">\n'
         f'{pad}        {link}\n'
-        f'{pad}        {qr_tile(state, lang)}\n'
+        f'{pad}        {qr_tile(state, campaign, lang)}\n'
         f'{pad}    </div>\n'
         f'{pad}    <p class="requirement">{t["req"]}</p>\n'
         f'{pad}</div>\n'
     )
 
 
-def hero_cta(state, lang="en"):
-    return store_state(state, "web-hero", 20, button=False, lang=lang)
+def hero_cta(state, page, lang="en"):
+    return store_state(state, page_campaign(page, "-hero"), 20, button=False, lang=lang)
 
 
-def final_cta(state, lang="en"):
-    return store_state(state, "web-final", 20, button=True, lang=lang)
+def final_cta(state, page, lang="en"):
+    return store_state(state, page_campaign(page, "-cta"), 20, button=True, lang=lang)
 
 
 def footer(state, trademarks, page):
@@ -481,7 +490,7 @@ def footer(state, trademarks, page):
     p = t["prefix"]
     store = ""
     if state["released"]:
-        campaign = "web-support" if nav == "support" else "web-footer"
+        campaign = page_campaign(page)
         store = f'\n                        <li><a href="{esc(store_link(state, campaign))}">App Store</a></li>'
     switch = f'\n                        <li>{lang_link(page, "")}</li>' if info["alt"] else ""
     return (
@@ -754,7 +763,7 @@ def render(page, markup, state):
         "footer": footer(state, "TRADEMARKS", page),
     }
     if home:
-        fragments.update({"hero-cta": hero_cta(state, lang), "final-cta": final_cta(state, lang)})
+        fragments.update({"hero-cta": hero_cta(state, page, lang), "final-cta": final_cta(state, page, lang)})
     if info["path"]:
         fragments["jsonld"] = jsonld(state, page, markup)
 
