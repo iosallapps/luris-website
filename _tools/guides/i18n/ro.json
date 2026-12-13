@@ -1,0 +1,49 @@
+{
+  "ui": {
+    "lang_self": "Română",
+    "skip": "Sari la conținut",
+    "crumb_guides": "Ghiduri",
+    "crumb_aria": "Firul de navigare",
+    "updated": "Actualizat",
+    "date": "13 decembrie 2026",
+    "more": "Alte ghiduri",
+    "read": "Citește ghidul",
+    "langs_label": "Și în",
+    "langs_aria": "Alte limbi",
+    "cta_h2": "Pașii, mersul, alergarea și ciclismul <span class=\"glow\">într-un singur loc.</span>",
+    "cta_lede": "Luris îți arată pașii din Apple Health cu un obiectiv zilnic, are widget pentru ecranul de blocare și urmărește cu GPS mersul, alergarea și turele cu bicicleta. Descărcare gratuită, fără cont.",
+    "teaser_eyebrow": "Ghiduri",
+    "teaser_h2": "Pași și trasee GPS, <span class=\"glow\">pas cu pas</span>",
+    "teaser_lede": "Răspunsuri clare la ce se caută cel mai des despre pași și trasee pe iPhone, cu varianta din iPhone la început.",
+    "teaser_all": "Toate ghidurile"
+  },
+  "index": {
+    "title": "Ghiduri Luris: pași și trasee GPS pe iPhone",
+    "description": "Ghiduri pas cu pas despre pașii de pe iPhone și traseele GPS: unde vezi numărul de pași, cum înregistrezi o plimbare și cum urmărești o alergare.",
+    "h1": "Ghiduri pentru pași și trasee",
+    "lede": "Răspunsuri clare, pas cu pas, la ce se caută cel mai des despre pași, mers pe jos și alergare pe iPhone. Fiecare ghid începe cu ce face iPhone-ul singur, apoi arată cum se face în Luris."
+  },
+  "guides": {
+    "steps-on-iphone": {
+      "slug": "pasi-iphone",
+      "title": "Pași pe iPhone: unde vezi câți pași ai făcut azi",
+      "description": "Unde vezi pașii pe iPhone, fără Apple Watch: aplicația Sănătate, zilele trecute și ce faci dacă iPhone-ul nu numără pașii.",
+      "h1": "Pași pe iPhone: unde vezi câți pași ai făcut",
+      "card": "Unde ține iPhone-ul numărul de pași, cum vezi zilele trecute și o variantă mai rapidă."
+    },
+    "track-walk-iphone": {
+      "slug": "traseu-mers-pe-jos-iphone",
+      "title": "Aplicație de mers pe jos pe iPhone: traseu și distanță",
+      "description": "Înregistrează o plimbare pe iPhone cu GPS: traseul pe hartă, distanța, timpul și ritmul, salvate în Apple Health. Fără Apple Watch.",
+      "h1": "Cum înregistrezi o plimbare pe iPhone, cu traseu",
+      "card": "O plimbare cu traseul pe hartă, distanță și ritm, păstrată în Apple Health."
+    },
+    "track-run-iphone": {
+      "slug": "alergare-iphone",
+      "title": "Aplicație de alergare pe iPhone, fără Apple Watch",
+      "description": "Urmărește o alergare pe iPhone cu GPS: distanța, ritmul și timpul pe ecranul de blocare, traseul pe hartă și alergarea salvată în Apple Health.",
+      "h1": "Cum urmărești o alergare pe iPhone",
+      "card": "Distanța și ritmul pe ecranul de blocare, traseul pe hartă la final."
+    }
+  }
+}

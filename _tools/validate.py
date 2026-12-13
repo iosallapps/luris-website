@@ -29,22 +29,27 @@ from urllib.parse import urlparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 ORIGIN = "https://lurisapp.com"
-PAGES = ["index.html", "support.html", "privacy.html", "terms.html",
-         "ro/index.html", "ro/support.html", "ro/privacy.html", "ro/terms.html", "404.html"]
-MARKETING = {"index.html", "support.html", "ro/index.html", "ro/support.html", "404.html"}
+sys.path.insert(0, HERE)
+import build_pages  # noqa: E402  (the page list, URLs and languages come from the build itself)
+
+PAGES = list(build_pages.PAGES)
+MARKETING = {"index.html", "support.html", "ro/index.html", "ro/support.html", "404.html"} | {
+    page for page, info in build_pages.PAGES.items() if info.get("kind") in ("guide", "guides")}
 
 
 def page_url(page):
-    """The public URL of a page file: the home pages are served at / and /ro/."""
-    if page == "index.html":
-        return ORIGIN + "/"
-    if page == "ro/index.html":
-        return ORIGIN + "/ro/"
-    return ORIGIN + "/" + page
+    """The public URL of a page file: index.html files are served at their folder."""
+    if not build_pages.PAGES[page]["path"]:
+        return ORIGIN + "/" + page
+    return build_pages.page_url(page)
 
 
-def other_language(page):
-    return page[3:] if page.startswith("ro/") else "ro/" + page
+def url_to_page(url):
+    """The page file behind one of this site's URLs, or None."""
+    for page in PAGES:
+        if build_pages.PAGES[page]["path"] and page_url(page) == url:
+            return page
+    return None
 
 # the claims register's "never" list (website brief, section 2 and 7.9). "cycling" was on it
 # until the app shipped GPS bike rides, which Apple Health stores as cycling workouts. "free",
@@ -184,7 +189,10 @@ def main():
             if dash in raw:
                 fail(page, f"contains a dash character {dash!r}")
         for placeholder in PLACEHOLDERS:
-            if placeholder.lower() in raw.lower():
+            # TODO and FIXME as whole upper-case words: Spanish "todos" is not a placeholder
+            hit = (re.search(rf"\b{placeholder}\b", raw) if placeholder.isupper()
+                   else placeholder.lower() in raw.lower())
+            if hit:
                 fail(page, f"placeholder {placeholder!r}")
 
         # the claims register
@@ -225,19 +233,29 @@ def main():
             if '"MobileApplication"' in blob and has_download != bool(state["released"]):
                 fail(page, f"JSON-LD downloadUrl present={has_download} but released={state['released']}")
 
-        # hreflang: each indexable page names itself, its counterpart and x-default, and the
-        # counterpart points back (the check reads the other file, not a copy of its URL)
+        # hreflang: each indexable page names itself under its own language and x-default under
+        # English, and every page it names lists exactly the same set back (read from that file)
         if page != "404.html":
             alternates = {a.get("hreflang"): a.get("href") for t, a in parsed.tags
                           if t == "link" and a.get("rel") == "alternate" and a.get("hreflang")}
-            en_page = other_language(page) if page.startswith("ro/") else page
-            ro_page = page if page.startswith("ro/") else other_language(page)
-            wanted = {"en": page_url(en_page), "ro": page_url(ro_page), "x-default": page_url(en_page)}
-            if alternates != wanted:
-                fail(page, f"hreflang alternates {alternates} differ from {wanted}")
             html_lang = html_tag.get("lang")
-            if html_lang != ("ro" if page.startswith("ro/") else "en"):
+            if html_lang != build_pages.PAGES[page]["lang"]:
                 fail(page, f"<html lang={html_lang!r}> does not match the page language")
+            if len(build_pages.alternates(page)) > 1 or alternates:
+                if alternates.get(html_lang) != page_url(page):
+                    fail(page, f"hreflang does not list the page itself under {html_lang!r}")
+                if alternates.get("x-default") != alternates.get("en"):
+                    fail(page, "hreflang x-default is not the English page")
+                for code, url in alternates.items():
+                    other = url_to_page(url)
+                    if other is None:
+                        fail(page, f"hreflang {code} points at {url}, which is not a page of this site")
+                        continue
+                    other_parsed = parsed_pages[other][1] if other in parsed_pages else parse(other)[1]
+                    back = {a.get("hreflang"): a.get("href") for t, a in other_parsed.tags
+                            if t == "link" and a.get("rel") == "alternate" and a.get("hreflang")}
+                    if back != alternates:
+                        fail(page, f"hreflang set differs on {other}")
 
         # release state
         banner = meta(parsed, "name", "apple-itunes-app")

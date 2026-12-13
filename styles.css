@@ -1006,3 +1006,66 @@ body::before {
 @media (max-width: 400px) {
     .motto { gap: 6px; padding: 9px 12px; font-size: 0.7rem; letter-spacing: 0.08em; }
 }
+
+/* ------------------------------------------------------------------ guides
+   /guides/ pages and the guides block on the home pages. Styled by class only: the guide
+   article holds no header or footer element. */
+.guide-main { padding: clamp(28px, 4vw, 48px) 0 clamp(72px, 9vw, 120px); }
+.guide { max-width: calc(860px + 2 * var(--gutter)); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 6px 10px; padding: 0; margin: 0; list-style: none; font-size: 0.9rem; color: var(--faint); }
+.crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--faint); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: #fff; }
+.crumbs [aria-current="page"] { color: var(--ink-2); }
+.guide-head { margin-top: 26px; }
+.guide-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; color: #fff; overflow-wrap: break-word; hyphens: auto; }
+.guide-head .lede { max-width: 40em; }
+.guide-date { margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
+.guide-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 16px; font-size: 0.92rem; color: var(--muted); }
+.guide-langs ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.guide-langs a { display: inline-block; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); text-decoration: none; }
+.guide-langs a:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.guide-body { max-width: none; margin-top: 34px; }
+.guide-body .guide-answer { padding: 20px 24px; border: 1px solid var(--line-2); border-radius: 20px; background: rgba(255, 255, 255, 0.04); color: var(--ink); }
+.guide-toc { padding: 18px 24px; border-left: 3px solid var(--c1); background: rgba(255, 255, 255, 0.025); border-radius: 0 16px 16px 0; }
+.guide-toc ol { margin: 0; }
+.guide-toc a { color: var(--ink-2); }
+.guide-body section > h2 { margin-top: 56px; }
+.guide-body .guide-steps { list-style: none; padding-left: 0; counter-reset: guide-step; }
+.guide-body .guide-steps > li { position: relative; padding: 0 0 0 52px; counter-increment: guide-step; }
+.guide-body .guide-steps > li + li { margin-top: 22px; }
+.guide-body .guide-steps > li::before {
+    content: counter(guide-step); position: absolute; left: 0; top: 0;
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    font-weight: 750; font-size: 0.95rem; color: var(--on-c1); background: var(--c3);
+}
+.guide-body .guide-steps h3 { margin-top: 4px; }
+.guide-body .guide-steps h3 + p { margin-top: 6px; }
+.guide-body .qa { margin-top: 18px; }
+.guide-body .qa summary { color: #fff; }
+.guide-body .qa-body p { padding-bottom: 22px; }
+.guide-cta { margin-top: clamp(48px, 7vw, 80px); padding: clamp(26px, 4vw, 44px); border-radius: 28px; text-align: center; }
+.guide-cta h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 800; color: #fff; }
+.guide-cta p { max-width: 36em; margin: 14px auto 0; color: var(--muted); line-height: 1.6; }
+.guide-cta .btn { margin-top: 24px; }
+.guide-cta .requirement { font-size: 0.9rem; color: var(--faint); }
+.guide-related { margin-top: clamp(48px, 7vw, 80px); }
+.guide-related h2 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); font-weight: 800; letter-spacing: -0.025em; color: #fff; }
+.guide-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; margin-top: 22px; }
+.guide-card {
+    display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 22px;
+    border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04); color: var(--ink-2); text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+.guide-card:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.3); color: var(--ink-2); }
+.guide-card h2, .guide-card h3 { font-size: 1.12rem; line-height: 1.3; font-weight: 700; color: #fff; overflow-wrap: break-word; }
+.guide-card p { color: var(--muted); font-size: 0.97rem; line-height: 1.55; }
+.guide-more { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; color: var(--c3); font-weight: 600; font-size: 0.94rem; }
+.guide-more svg { width: 16px; height: 16px; }
+.guide > .guide-cards { margin-top: 36px; }
+.guides-teaser .guide-cards { margin-top: 44px; }
+.guides-all { margin-top: 32px; text-align: center; }
+/* the header has no room for a sixth item on a phone; the footer and the home page link the guides */
+@media (max-width: 480px) { .nav .nav-guides { display: none; } }
+/* 320 px: longer Support and Get labels (ro, fr, es, it) need tighter pills to stay on screen */
+@media (max-width: 360px) { .nav a { padding-inline: 7px; font-size: 0.86rem; } .nav .btn-primary { margin-left: 2px; padding-inline: 10px; } }

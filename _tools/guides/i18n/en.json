@@ -1,0 +1,84 @@
+{
+  "ui": {
+    "lang_self": "English",
+    "skip": "Skip to content",
+    "crumb_guides": "Guides",
+    "crumb_aria": "Breadcrumb",
+    "updated": "Updated",
+    "date": "13 December 2026",
+    "more": "More guides",
+    "read": "Read the guide",
+    "langs_label": "Also in",
+    "langs_aria": "Other languages",
+    "cta_h2": "Your steps, walks, runs and rides <span class=\"glow\">in one place.</span>",
+    "cta_lede": "Luris shows your steps from Apple Health with a daily goal, a widget for your Lock Screen, and GPS tracking for walks, runs and bike rides. Free to download, no account.",
+    "teaser_eyebrow": "Guides",
+    "teaser_h2": "Steps and GPS tracking, <span class=\"glow\">step by step</span>",
+    "teaser_lede": "Plain answers to what people ask most about steps and tracking on iPhone, with the built-in way first.",
+    "teaser_all": "All guides"
+  },
+  "index": {
+    "title": "Luris Guides: Steps and GPS Tracking on iPhone",
+    "description": "Step by step guides to steps on iPhone: see your count, add a Lock Screen widget, set a goal, fix missing steps, and track walks, runs and rides.",
+    "h1": "Steps and tracking guides",
+    "lede": "Plain, step by step answers to the questions people search for most about steps, walks, runs and rides on iPhone. Each guide starts with what your iPhone already does on its own, then shows how Luris does it."
+  },
+  "guides": {
+    "steps-on-iphone": {
+      "slug": "steps-on-iphone",
+      "ct": "steps",
+      "title": "How to See Your Steps on iPhone, No Watch Needed",
+      "description": "See your daily steps on iPhone in the Health app, check yesterday or any past day, and turn step counting on if your iPhone shows none.",
+      "h1": "How to see your steps on iPhone",
+      "card": "Where your iPhone keeps your step count, how to check past days, and a faster view."
+    },
+    "steps-widget-lock-screen-iphone": {
+      "slug": "steps-widget-lock-screen-iphone",
+      "ct": "widget",
+      "title": "How to Put Your Steps on the iPhone Lock Screen",
+      "description": "Add a steps widget to your iPhone Lock Screen or Home Screen, pick the size that fits, and keep the count up to date through the day.",
+      "h1": "How to put your steps on the iPhone Lock Screen",
+      "card": "Add a steps widget to the Lock Screen or the Home Screen in under a minute."
+    },
+    "step-goal-iphone": {
+      "slug": "step-goal-iphone",
+      "ct": "goal",
+      "title": "How to Set a Daily Step Goal on iPhone",
+      "description": "Set a daily step goal on iPhone, change it whenever you like, and see each day whether you reached it, with a streak to keep going.",
+      "h1": "How to set a daily step goal on iPhone",
+      "card": "Pick a number that fits your days, change it any time, and keep a streak."
+    },
+    "iphone-steps-not-counting": {
+      "slug": "iphone-steps-not-counting",
+      "ct": "not-counting",
+      "title": "iPhone Not Counting Steps? How to Fix It",
+      "description": "iPhone steps not counting or not updating? Check Fitness Tracking, the Health data sources and app access, in the order that fixes it fastest.",
+      "h1": "iPhone not counting steps: how to fix it",
+      "card": "The settings to check, in order, when steps stop counting or stop updating."
+    },
+    "track-walk-iphone": {
+      "slug": "track-walk-iphone",
+      "ct": "walk",
+      "title": "How to Track a Walk on iPhone Without a Watch",
+      "description": "Track a walk on iPhone with GPS: your route on a map, the distance, time and pace, saved to Apple Health. No Apple Watch needed.",
+      "h1": "How to track a walk on iPhone",
+      "card": "Record one walk with its route, distance and pace, and keep it in Apple Health."
+    },
+    "track-run-iphone": {
+      "slug": "track-run-iphone",
+      "ct": "run",
+      "title": "How to Track a Run on iPhone Without Apple Watch",
+      "description": "Record a run on iPhone with GPS: distance, pace and time live on the Lock Screen, your route on a map, and the run saved to Apple Health.",
+      "h1": "How to track a run on iPhone",
+      "card": "Distance and pace live on the Lock Screen, the route on a map afterwards."
+    },
+    "track-bike-ride-iphone": {
+      "slug": "track-bike-ride-iphone",
+      "ct": "ride",
+      "title": "How to Track a Bike Ride on iPhone",
+      "description": "Track a bike ride on iPhone with GPS: speed and distance as you ride, your route on a map afterwards, and the ride saved to Apple Health.",
+      "h1": "How to track a bike ride on iPhone",
+      "card": "Speed and distance as you ride, and the route on a map when you stop."
+    }
+  }
+}

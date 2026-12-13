@@ -1,0 +1,95 @@
+{
+  "ui": {
+    "lang_self": "Deutsch",
+    "skip": "Zum Inhalt springen",
+    "crumb_guides": "Anleitungen",
+    "crumb_aria": "Brotkrümelnavigation",
+    "updated": "Aktualisiert",
+    "date": "13. Dezember 2026",
+    "more": "Weitere Anleitungen",
+    "read": "Anleitung lesen",
+    "langs_label": "Auch auf",
+    "langs_aria": "Andere Sprachen",
+    "cta_h2": "Deine Schritte, Spaziergänge, Läufe und Radtouren <span class=\"glow\">an einem Ort.</span>",
+    "cta_lede": "Luris zeigt deine Schritte aus Apple Health mit einem Tagesziel, ein Widget für deinen Sperrbildschirm und GPS-Aufzeichnung für Spaziergänge, Läufe und Radtouren. Kostenlos laden, kein Konto nötig.",
+    "teaser_eyebrow": "Anleitungen",
+    "teaser_h2": "Schritte und GPS-Aufzeichnung, <span class=\"glow\">Schritt für Schritt</span>",
+    "teaser_lede": "Klare Antworten auf die häufigsten Fragen zu Schritten und Aufzeichnung auf dem iPhone, zuerst immer mit dem, was das iPhone selbst kann.",
+    "teaser_all": "Alle Anleitungen"
+  },
+  "index": {
+    "title": "Luris Anleitungen: Schritte auf dem iPhone",
+    "description": "Anleitungen zu Schritten auf dem iPhone: Schritte anzeigen, Widget auf den Sperrbildschirm legen, Schrittziel einstellen und fehlende Schritte beheben.",
+    "h1": "Anleitungen zu Schritten und Aufzeichnung",
+    "lede": "Klare Antworten Schritt für Schritt auf die häufigsten Fragen zu Schritten auf dem iPhone. Jede Anleitung zeigt zuerst, was dein iPhone schon von selbst kann, und dann, wie es mit Luris geht."
+  },
+  "guides": {
+    "steps-on-iphone": {
+      "slug": "schritte-iphone-anzeigen",
+      "title": "Schritte auf dem iPhone anzeigen, auch ohne Watch",
+      "description": "So zeigst du deine Schritte auf dem iPhone in der App Health an, siehst frühere Tage und schaltest den Schrittzähler ein, wenn er nichts zählt.",
+      "h1": "Schritte auf dem iPhone anzeigen",
+      "card": "Wo das iPhone deine Schritte speichert, wie du frühere Tage ansiehst und wie es schneller geht."
+    },
+    "steps-widget-lock-screen-iphone": {
+      "slug": "schritte-sperrbildschirm-iphone",
+      "title": "Schritte auf dem Sperrbildschirm des iPhone anzeigen",
+      "description": "So legst du ein Schritte-Widget auf den Sperrbildschirm oder Home-Bildschirm deines iPhone, wählst die passende Größe und hältst die Zahl aktuell.",
+      "h1": "Schritte auf dem Sperrbildschirm des iPhone anzeigen",
+      "card": "Ein Schritte-Widget für Sperrbildschirm oder Home-Bildschirm, in weniger als einer Minute."
+    },
+    "step-goal-iphone": {
+      "slug": "schrittziel-iphone-einstellen",
+      "title": "Schrittziel auf dem iPhone einstellen und ändern",
+      "description": "So stellst du auf dem iPhone ein tägliches Schrittziel ein, änderst es jederzeit und siehst jeden Tag, ob du es geschafft hast, mit einer Serie.",
+      "h1": "Schrittziel auf dem iPhone einstellen",
+      "card": "Eine Zahl, die zu deinem Alltag passt, jederzeit änderbar, mit einer Serie."
+    },
+    "iphone-steps-not-counting": {
+      "slug": "iphone-zaehlt-keine-schritte",
+      "title": "iPhone zählt keine Schritte mehr? So behebst du es",
+      "description": "Dein iPhone zählt keine Schritte oder der Schrittzähler aktualisiert sich nicht? Prüfe Fitnessprotokoll, Datenquellen in Health und App-Zugriff.",
+      "h1": "iPhone zählt keine Schritte: so behebst du es",
+      "card": "Was du der Reihe nach prüfst, wenn das iPhone keine Schritte mehr zählt oder nicht aktualisiert."
+    }
+  },
+  "chrome": {
+    "home_label": "Luris Startseite",
+    "features": "Funktionen",
+    "privacy": "Datenschutz",
+    "questions": "Fragen",
+    "support": "Support",
+    "guides": "Anleitungen",
+    "get": "Luris laden",
+    "get_aria": "Luris im App Store laden",
+    "soon": "Bald im App Store",
+    "req_soon": "Für iPhone mit iOS 18.0 oder neuer.",
+    "req": "Erfordert ein iPhone mit iOS 18.0 oder neuer.",
+    "get_big": "Luris im App Store laden",
+    "badge_alt": "Laden im App Store",
+    "qr_aria": "QR-Code, der Luris im App Store öffnet",
+    "qr_note": "Mit der Kamera deines iPhone scannen",
+    "footer_blurb": "Schritte, GPS-Spaziergänge, Läufe und Radtouren, Workouts und Fortschritt für das iPhone, auf Basis von Apple Health.",
+    "legal": "Rechtliches",
+    "privacy_policy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "chd": "Datenschutz für Gesundheitsdaten von Verbrauchern",
+    "help": "Hilfe und Fragen",
+    "delete": "Deine Daten löschen",
+    "developer": "Entwickler",
+    "dev_line": "Unabhängiger Entwickler, Rumänien",
+    "health_note": "Luris ist kein Medizinprodukt und gibt keine medizinischen Ratschläge. Sprich mit einer Ärztin oder einem Arzt, bevor du ein neues Trainingsprogramm beginnst.",
+    "health_link": "Gesundheitshinweis lesen",
+    "made_by": "Von Visto Apps",
+    "more_apps": "Weitere Apps von Visto Apps",
+    "lang_label": "Sprache",
+    "brand": "Visto Apps, die Marke von Darius Cirjan",
+    "joiner": " und ",
+    "is_tm": "ist eine Marke",
+    "are_tm": "sind Marken",
+    "tm_reg": "der Apple Inc., eingetragen in den USA und weiteren Ländern.",
+    "tm_plain": "der Apple Inc.",
+    "locale": "de_DE",
+    "site_inLanguage": "de"
+  }
+}

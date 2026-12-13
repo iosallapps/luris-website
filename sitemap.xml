@@ -2,58 +2,372 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://lurisapp.com/</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/"/>
     </url>
     <url>
         <loc>https://lurisapp.com/support.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/support.html"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/support.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/support.html"/>
     </url>
     <url>
         <loc>https://lurisapp.com/privacy.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/privacy.html"/>
     </url>
     <url>
         <loc>https://lurisapp.com/terms.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/terms.html"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/terms.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/terms.html"/>
     </url>
     <url>
         <loc>https://lurisapp.com/ro/</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/"/>
     </url>
     <url>
         <loc>https://lurisapp.com/ro/support.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/support.html"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/support.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/support.html"/>
     </url>
     <url>
         <loc>https://lurisapp.com/ro/privacy.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/privacy.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/privacy.html"/>
     </url>
     <url>
         <loc>https://lurisapp.com/ro/terms.html</loc>
-        <lastmod>2026-12-06</lastmod>
+        <lastmod>2026-12-13</lastmod>
         <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/terms.html"/>
         <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/terms.html"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/terms.html"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/ro/guides/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/de/guides/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/es/guides/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/fr/guides/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/it/guides/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/steps-on-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/pasi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-iphone-anzeigen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/ver-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/nombre-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/contapassi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/ro/guides/pasi-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/pasi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-iphone-anzeigen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/ver-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/nombre-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/contapassi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/de/guides/schritte-iphone-anzeigen/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/pasi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-iphone-anzeigen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/ver-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/nombre-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/contapassi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/es/guides/ver-pasos-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/pasi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-iphone-anzeigen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/ver-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/nombre-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/contapassi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/fr/guides/nombre-de-pas-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/pasi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-iphone-anzeigen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/ver-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/nombre-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/contapassi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/it/guides/contapassi-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/pasi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-iphone-anzeigen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/ver-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/nombre-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/contapassi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-on-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/steps-widget-lock-screen-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-sperrbildschirm-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/widget-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/afficher-pas-ecran-verrouille-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/widget-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/de/guides/schritte-sperrbildschirm-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-sperrbildschirm-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/widget-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/afficher-pas-ecran-verrouille-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/widget-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/es/guides/widget-pasos-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-sperrbildschirm-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/widget-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/afficher-pas-ecran-verrouille-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/widget-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/fr/guides/afficher-pas-ecran-verrouille-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-sperrbildschirm-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/widget-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/afficher-pas-ecran-verrouille-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/widget-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/it/guides/widget-passi-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schritte-sperrbildschirm-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/widget-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/afficher-pas-ecran-verrouille-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/widget-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/steps-widget-lock-screen-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/step-goal-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schrittziel-iphone-einstellen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/objetivo-de-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/objectif-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/obiettivo-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/de/guides/schrittziel-iphone-einstellen/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schrittziel-iphone-einstellen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/objetivo-de-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/objectif-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/obiettivo-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/es/guides/objetivo-de-pasos-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schrittziel-iphone-einstellen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/objetivo-de-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/objectif-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/obiettivo-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/fr/guides/objectif-de-pas-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schrittziel-iphone-einstellen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/objetivo-de-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/objectif-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/obiettivo-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/it/guides/obiettivo-passi-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/schrittziel-iphone-einstellen/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/objetivo-de-pasos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/objectif-de-pas-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/obiettivo-passi-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/step-goal-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/iphone-steps-not-counting/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/iphone-zaehlt-keine-schritte/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/iphone-no-cuenta-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/podometre-iphone-ne-fonctionne-pas/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/passi-iphone-non-funziona/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/de/guides/iphone-zaehlt-keine-schritte/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/iphone-zaehlt-keine-schritte/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/iphone-no-cuenta-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/podometre-iphone-ne-fonctionne-pas/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/passi-iphone-non-funziona/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/es/guides/iphone-no-cuenta-pasos/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/iphone-zaehlt-keine-schritte/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/iphone-no-cuenta-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/podometre-iphone-ne-fonctionne-pas/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/passi-iphone-non-funziona/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/fr/guides/podometre-iphone-ne-fonctionne-pas/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/iphone-zaehlt-keine-schritte/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/iphone-no-cuenta-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/podometre-iphone-ne-fonctionne-pas/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/passi-iphone-non-funziona/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/it/guides/passi-iphone-non-funziona/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+        <xhtml:link rel="alternate" hreflang="de" href="https://lurisapp.com/de/guides/iphone-zaehlt-keine-schritte/"/>
+        <xhtml:link rel="alternate" hreflang="es" href="https://lurisapp.com/es/guides/iphone-no-cuenta-pasos/"/>
+        <xhtml:link rel="alternate" hreflang="fr" href="https://lurisapp.com/fr/guides/podometre-iphone-ne-fonctionne-pas/"/>
+        <xhtml:link rel="alternate" hreflang="it" href="https://lurisapp.com/it/guides/passi-iphone-non-funziona/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/iphone-steps-not-counting/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/track-walk-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/track-walk-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/traseu-mers-pe-jos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/track-walk-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/ro/guides/traseu-mers-pe-jos-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/track-walk-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/traseu-mers-pe-jos-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/track-walk-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/track-run-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/track-run-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/alergare-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/track-run-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/ro/guides/alergare-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
+        <xhtml:link rel="alternate" hreflang="en" href="https://lurisapp.com/guides/track-run-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="ro" href="https://lurisapp.com/ro/guides/alergare-iphone/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://lurisapp.com/guides/track-run-iphone/"/>
+    </url>
+    <url>
+        <loc>https://lurisapp.com/guides/track-bike-ride-iphone/</loc>
+        <lastmod>2026-12-13</lastmod>
     </url>
 </urlset>

@@ -1,0 +1,95 @@
+{
+  "ui": {
+    "lang_self": "Español",
+    "skip": "Ir al contenido",
+    "crumb_guides": "Guías",
+    "crumb_aria": "Ruta de navegación",
+    "updated": "Actualizado el",
+    "date": "13 de diciembre de 2026",
+    "more": "Más guías",
+    "read": "Leer la guía",
+    "langs_label": "También en",
+    "langs_aria": "Otros idiomas",
+    "cta_h2": "Tus pasos, caminatas, carreras y salidas en bici <span class=\"glow\">en un solo lugar.</span>",
+    "cta_lede": "Luris muestra tus pasos de Apple Health con un objetivo diario, un widget para la pantalla de bloqueo y registro GPS de caminatas, carreras y salidas en bici. Descarga gratuita, sin cuenta.",
+    "teaser_eyebrow": "Guías",
+    "teaser_h2": "Pasos y registro GPS, <span class=\"glow\">paso a paso</span>",
+    "teaser_lede": "Respuestas claras a lo que más se pregunta sobre los pasos y el registro de actividad en el iPhone, empezando por lo que el iPhone ya trae.",
+    "teaser_all": "Todas las guías"
+  },
+  "index": {
+    "title": "Guías de Luris: pasos y registro GPS en el iPhone",
+    "description": "Guías paso a paso sobre los pasos en el iPhone: ver el recuento, añadir un widget a la pantalla de bloqueo, fijar un objetivo y arreglar pasos perdidos.",
+    "h1": "Guías de pasos y registro de actividad",
+    "lede": "Respuestas claras, paso a paso, a lo que más se busca sobre los pasos en el iPhone. Cada guía empieza por lo que el iPhone ya hace por sí solo y después muestra cómo lo hace Luris."
+  },
+  "guides": {
+    "steps-on-iphone": {
+      "slug": "ver-pasos-iphone",
+      "title": "Cómo ver los pasos en el iPhone, sin Apple Watch",
+      "description": "Dónde ver los pasos en el iPhone: el contador de pasos de la app Salud, los pasos de ayer o de cualquier día y qué hacer si no aparece ninguno.",
+      "h1": "Cómo ver los pasos en el iPhone",
+      "card": "Dónde guarda el iPhone tus pasos, cómo ver días anteriores y una forma más rápida de verlos."
+    },
+    "steps-widget-lock-screen-iphone": {
+      "slug": "widget-pasos-iphone",
+      "title": "Widget de pasos en el iPhone: pantalla de bloqueo",
+      "description": "Cómo mostrar los pasos en la pantalla de bloqueo del iPhone con un widget de pasos, también en la pantalla de inicio, y mantener la cifra al día.",
+      "h1": "Cómo mostrar los pasos en la pantalla de bloqueo del iPhone",
+      "card": "Añade un widget de pasos a la pantalla de bloqueo o a la de inicio en menos de un minuto."
+    },
+    "step-goal-iphone": {
+      "slug": "objetivo-de-pasos-iphone",
+      "title": "Objetivo de pasos en el iPhone: cómo fijarlo y cambiarlo",
+      "description": "Cómo fijar un objetivo de pasos diario en el iPhone, cambiarlo cuando quieras y ver cada día si lo has cumplido, con una racha para seguir.",
+      "h1": "Cómo fijar un objetivo de pasos en el iPhone",
+      "card": "Elige una cifra que encaje con tus días, cámbiala cuando quieras y mantén la racha."
+    },
+    "iphone-steps-not-counting": {
+      "slug": "iphone-no-cuenta-pasos",
+      "title": "¿El iPhone no cuenta pasos? Cómo solucionarlo",
+      "description": "¿El iPhone no cuenta pasos o no se actualizan? Revisa Seguimiento deportivo, las fuentes de datos de Salud y los permisos, en el orden más rápido.",
+      "h1": "El iPhone no cuenta pasos: cómo solucionarlo",
+      "card": "Los ajustes que hay que revisar, por orden, cuando los pasos dejan de contarse o de actualizarse."
+    }
+  },
+  "chrome": {
+    "home_label": "Inicio de Luris",
+    "features": "Funciones",
+    "privacy": "Privacidad",
+    "questions": "Preguntas",
+    "support": "Soporte",
+    "guides": "Guías",
+    "get": "Obtener Luris",
+    "get_aria": "Obtener Luris en el App Store",
+    "soon": "Muy pronto en el App Store",
+    "req_soon": "Para iPhone con iOS 18.0 o posterior.",
+    "req": "Requiere un iPhone con iOS 18.0 o posterior.",
+    "get_big": "Obtener Luris en el App Store",
+    "badge_alt": "Descargar en el App Store",
+    "qr_aria": "Código QR que abre Luris en el App Store",
+    "qr_note": "Escanéalo con la cámara del iPhone",
+    "footer_blurb": "Pasos, caminatas, carreras y salidas en bici con GPS, entrenamientos y progreso para iPhone, con Apple Health como base.",
+    "legal": "Legal",
+    "privacy_policy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "chd": "Privacidad de los datos de salud del consumidor",
+    "help": "Ayuda y preguntas",
+    "delete": "Eliminar tus datos",
+    "developer": "Desarrollador",
+    "dev_line": "Desarrollador independiente, Rumanía",
+    "health_note": "Luris no es un producto sanitario y no da consejo médico. Consulta con un médico antes de empezar un nuevo programa de ejercicio.",
+    "health_link": "Leer el aviso de salud",
+    "made_by": "Hecho por Visto Apps",
+    "more_apps": "Más apps de Visto Apps",
+    "lang_label": "Idioma",
+    "brand": "Visto Apps, la marca de Darius Cirjan",
+    "joiner": " y ",
+    "is_tm": "es una marca comercial",
+    "are_tm": "son marcas comerciales",
+    "tm_reg": "de Apple Inc., con registro en EE. UU. y en otros países.",
+    "tm_plain": "de Apple Inc.",
+    "locale": "es_ES",
+    "site_inLanguage": "es"
+  }
+}

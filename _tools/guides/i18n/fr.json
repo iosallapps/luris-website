@@ -1,0 +1,95 @@
+{
+  "ui": {
+    "lang_self": "Français",
+    "skip": "Aller au contenu",
+    "crumb_guides": "Guides",
+    "crumb_aria": "Fil d’Ariane",
+    "updated": "Mis à jour le",
+    "date": "13 décembre 2026",
+    "more": "Autres guides",
+    "read": "Lire le guide",
+    "langs_label": "Aussi en",
+    "langs_aria": "Autres langues",
+    "cta_h2": "Vos pas, marches, courses et sorties à vélo <span class=\"glow\">au même endroit.</span>",
+    "cta_lede": "Luris affiche vos pas depuis Apple Health avec un objectif quotidien, un widget pour votre écran verrouillé et le suivi GPS des marches, des courses et des sorties à vélo. Téléchargement gratuit, sans compte.",
+    "teaser_eyebrow": "Guides",
+    "teaser_h2": "Pas et suivi GPS, <span class=\"glow\">étape par étape</span>",
+    "teaser_lede": "Des réponses claires aux questions les plus fréquentes sur les pas et le suivi sur iPhone, en commençant par ce que l’iPhone fait déjà.",
+    "teaser_all": "Tous les guides"
+  },
+  "index": {
+    "title": "Guides Luris : nombre de pas sur iPhone",
+    "description": "Guides pas à pas sur le nombre de pas sur iPhone : voir vos pas, ajouter un widget à l’écran verrouillé, fixer un objectif, réparer le podomètre.",
+    "h1": "Guides sur les pas et le suivi",
+    "lede": "Des réponses claires, étape par étape, aux questions les plus recherchées sur les pas avec un iPhone. Chaque guide commence par ce que votre iPhone fait déjà de lui-même, puis montre comment le faire avec Luris."
+  },
+  "guides": {
+    "steps-on-iphone": {
+      "slug": "nombre-de-pas-iphone",
+      "title": "Voir son nombre de pas sur iPhone, sans montre",
+      "description": "Où voir votre nombre de pas sur iPhone dans l’app Santé, comment consulter hier ou un autre jour, et comment activer le podomètre s’il n’affiche rien.",
+      "h1": "Voir son nombre de pas sur iPhone",
+      "card": "Où l’iPhone garde votre nombre de pas, comment voir les jours passés, et un accès plus rapide."
+    },
+    "steps-widget-lock-screen-iphone": {
+      "slug": "afficher-pas-ecran-verrouille-iphone",
+      "title": "Afficher le nombre de pas sur l’écran verrouillé",
+      "description": "Ajoutez un widget de pas à l’écran verrouillé ou à l’écran d’accueil de l’iPhone, choisissez la bonne taille et gardez le total à jour toute la journée.",
+      "h1": "Afficher le nombre de pas sur l’écran verrouillé de l’iPhone",
+      "card": "Un widget de pas sur l’écran verrouillé ou l’écran d’accueil, en moins d’une minute."
+    },
+    "step-goal-iphone": {
+      "slug": "objectif-de-pas-iphone",
+      "title": "Objectif de pas sur iPhone : le fixer et le modifier",
+      "description": "Fixez un objectif de pas quotidien sur iPhone, modifiez-le quand vous voulez et voyez chaque jour si vous l’avez atteint, avec une série pour continuer.",
+      "h1": "Fixer un objectif de pas sur iPhone",
+      "card": "Un chiffre adapté à vos journées, modifiable à tout moment, avec une série."
+    },
+    "iphone-steps-not-counting": {
+      "slug": "podometre-iphone-ne-fonctionne-pas",
+      "title": "Podomètre iPhone qui ne fonctionne pas : solutions",
+      "description": "Le podomètre de l’iPhone ne compte plus vos pas ou ne se met plus à jour ? Vérifiez Suivi fitness, les sources dans Santé et l’accès des apps.",
+      "h1": "Le podomètre de l’iPhone ne fonctionne pas : que faire",
+      "card": "Les réglages à vérifier, dans l’ordre, quand les pas ne sont plus comptés ou plus mis à jour."
+    }
+  },
+  "chrome": {
+    "home_label": "Accueil Luris",
+    "features": "Fonctions",
+    "privacy": "Confidentialité",
+    "questions": "Questions",
+    "support": "Assistance",
+    "guides": "Guides",
+    "get": "Obtenir Luris",
+    "get_aria": "Obtenir Luris sur l’App Store",
+    "soon": "Bientôt sur l’App Store",
+    "req_soon": "Pour iPhone avec iOS 18.0 ou version ultérieure.",
+    "req": "Nécessite un iPhone avec iOS 18.0 ou version ultérieure.",
+    "get_big": "Obtenir Luris sur l’App Store",
+    "badge_alt": "Télécharger dans l’App Store",
+    "qr_aria": "QR code qui ouvre Luris sur l’App Store",
+    "qr_note": "Scannez avec l’appareil photo de votre iPhone",
+    "footer_blurb": "Pas, marches, courses et sorties à vélo en GPS, entraînements et progrès pour iPhone, basé sur Apple Health.",
+    "legal": "Mentions légales",
+    "privacy_policy": "Politique de confidentialité",
+    "terms": "Conditions d’utilisation",
+    "chd": "Confidentialité des données de santé des consommateurs",
+    "help": "Aide et questions",
+    "delete": "Supprimer vos données",
+    "developer": "Développeur",
+    "dev_line": "Développeur indépendant, Roumanie",
+    "health_note": "Luris n’est pas un dispositif médical et ne donne pas de conseils médicaux. Consultez un médecin avant de commencer un nouveau programme d’exercice.",
+    "health_link": "Lire l’avertissement santé",
+    "made_by": "Créé par Visto Apps",
+    "more_apps": "Autres apps de Visto Apps",
+    "lang_label": "Langue",
+    "brand": "Visto Apps, la marque de Darius Cirjan",
+    "joiner": " et ",
+    "is_tm": "est une marque",
+    "are_tm": "sont des marques",
+    "tm_reg": "d’Apple Inc., déposées aux États-Unis et dans d’autres pays.",
+    "tm_plain": "d’Apple Inc.",
+    "locale": "fr_FR",
+    "site_inLanguage": "fr"
+  }
+}

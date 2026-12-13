@@ -1,0 +1,95 @@
+{
+  "ui": {
+    "lang_self": "Italiano",
+    "skip": "Vai al contenuto",
+    "crumb_guides": "Guide",
+    "crumb_aria": "Percorso di navigazione",
+    "updated": "Aggiornato il",
+    "date": "13 dicembre 2026",
+    "more": "Altre guide",
+    "read": "Leggi la guida",
+    "langs_label": "Disponibile anche in",
+    "langs_aria": "Altre lingue",
+    "cta_h2": "Passi, camminate, corse e giri in bici <span class=\"glow\">in un unico posto.</span>",
+    "cta_lede": "Luris mostra i tuoi passi da Apple Health con un obiettivo giornaliero, un widget per la schermata di blocco e il tracciamento GPS di camminate, corse e giri in bici. Download gratuito, senza account.",
+    "teaser_eyebrow": "Guide",
+    "teaser_h2": "Passi e tracciamento GPS, <span class=\"glow\">passo dopo passo</span>",
+    "teaser_lede": "Risposte chiare alle domande più frequenti su passi e tracciamento con l'iPhone, partendo da quello che l'iPhone fa già.",
+    "teaser_all": "Tutte le guide"
+  },
+  "index": {
+    "title": "Guide di Luris: passi e tracciamento GPS su iPhone",
+    "description": "Guide passo passo sui passi con l'iPhone: vedere il conteggio, aggiungere un widget, impostare un obiettivo e risolvere i passi mancanti.",
+    "h1": "Guide su passi e tracciamento",
+    "lede": "Risposte chiare, passo dopo passo, alle domande più cercate sui passi con l'iPhone. Ogni guida parte da quello che l'iPhone fa già da solo e poi mostra come lo fa Luris."
+  },
+  "guides": {
+    "steps-on-iphone": {
+      "slug": "contapassi-iphone",
+      "title": "Contapassi iPhone: dove si trova e come vedere i passi",
+      "description": "Dove si trova il contapassi dell'iPhone: vedere i passi nell'app Salute, controllare ieri o un altro giorno e cosa fare se non compare nessun passo.",
+      "h1": "Contapassi iPhone: come vedere i tuoi passi",
+      "card": "Dove l'iPhone tiene il conteggio dei passi, come vedere i giorni passati e un modo più rapido."
+    },
+    "steps-widget-lock-screen-iphone": {
+      "slug": "widget-passi-iphone",
+      "title": "Widget passi iPhone: come aggiungerlo in un minuto",
+      "description": "Come aggiungere un widget dei passi alla schermata di blocco o alla schermata Home dell'iPhone, scegliere la dimensione e tenere il numero aggiornato.",
+      "h1": "Come aggiungere un widget dei passi sull'iPhone",
+      "card": "Aggiungi un widget dei passi alla schermata di blocco o alla schermata Home in meno di un minuto."
+    },
+    "step-goal-iphone": {
+      "slug": "obiettivo-passi-iphone",
+      "title": "Obiettivo passi iPhone: come impostarlo e modificarlo",
+      "description": "Come impostare un obiettivo di passi giornaliero sull'iPhone, modificarlo quando vuoi e vedere ogni giorno se l'hai raggiunto, contando i giorni di fila.",
+      "h1": "Come impostare un obiettivo passi sull'iPhone",
+      "card": "Scegli un numero adatto alle tue giornate, cambialo quando vuoi e conta i giorni di fila."
+    },
+    "iphone-steps-not-counting": {
+      "slug": "passi-iphone-non-funziona",
+      "title": "Contapassi iPhone non funziona? Come risolvere",
+      "description": "Il contapassi dell'iPhone non funziona o i passi non si aggiornano? Controlla Monitoraggio attività fisica, le fonti dati di Salute e i permessi.",
+      "h1": "Il contapassi dell'iPhone non funziona: come risolvere",
+      "card": "Le impostazioni da controllare, in ordine, quando i passi non vengono più contati o non si aggiornano."
+    }
+  },
+  "chrome": {
+    "home_label": "Home di Luris",
+    "features": "Funzioni",
+    "privacy": "Privacy",
+    "questions": "Domande",
+    "support": "Supporto",
+    "guides": "Guide",
+    "get": "Scarica Luris",
+    "get_aria": "Scarica Luris dall'App Store",
+    "soon": "Presto sull'App Store",
+    "req_soon": "Per iPhone con iOS 18.0 o versioni successive.",
+    "req": "Richiede iPhone con iOS 18.0 o versioni successive.",
+    "get_big": "Scarica Luris dall'App Store",
+    "badge_alt": "Scarica su App Store",
+    "qr_aria": "Codice QR che apre Luris sull'App Store",
+    "qr_note": "Inquadralo con la fotocamera dell'iPhone",
+    "footer_blurb": "Passi, camminate, corse e giri in bici con GPS, allenamenti e progressi per iPhone, basato su Apple Health.",
+    "legal": "Note legali",
+    "privacy_policy": "Informativa sulla privacy",
+    "terms": "Condizioni d'uso",
+    "chd": "Privacy dei dati sanitari dei consumatori",
+    "help": "Aiuto e domande",
+    "delete": "Elimina i tuoi dati",
+    "developer": "Sviluppatore",
+    "dev_line": "Sviluppatore indipendente, Romania",
+    "health_note": "Luris non è un dispositivo medico e non fornisce consigli medici. Consulta un medico prima di iniziare un nuovo programma di esercizio.",
+    "health_link": "Leggi l'avviso sulla salute",
+    "made_by": "Realizzato da Visto Apps",
+    "more_apps": "Altre app di Visto Apps",
+    "lang_label": "Lingua",
+    "brand": "Visto Apps, il marchio di Darius Cirjan",
+    "joiner": " e ",
+    "is_tm": "è un marchio",
+    "are_tm": "sono marchi",
+    "tm_reg": "di Apple Inc., con registrazione negli Stati Uniti e in altri Paesi.",
+    "tm_plain": "di Apple Inc.",
+    "locale": "it_IT",
+    "site_inLanguage": "it"
+  }
+}

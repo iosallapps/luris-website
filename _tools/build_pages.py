@@ -16,7 +16,9 @@ outside the markers (the page content, the legal text) is never touched.
 
 Regions: head, meta, sprite, header, footer (every page); jsonld (every indexable page:
 the app, site and FAQ graph on the home pages, a BreadcrumbList on the others); hero-cta,
-final-cta (home pages only). Romanian pages live in ro/ and are
+final-cta, guides-teaser (home pages only). Guide pages under guides/ and <lang>/guides/ are
+written whole from _tools/guides/ (see the guides section below) and then filled like the rest;
+their JSON-LD is an Article, HowTo, FAQPage and BreadcrumbList. Romanian pages live in ro/ and are
 edited by hand like the English ones; header, footer, meta, hreflang pairs and JSON-LD come
 from the T table and PAGES here. It also writes sitemap.xml with hreflang alternates, each
 page's lastmod taken from git (today for a page that differs from the last commit).
@@ -141,7 +143,7 @@ PAGES = {
 T = {
     "en": {
         "prefix": "", "home_label": "Luris home", "features": "Features", "privacy": "Privacy", "questions": "Questions",
-        "support": "Support", "get": "Get Luris", "get_aria": "Get Luris on the App Store",
+        "support": "Support", "guides": "Guides", "get": "Get Luris", "get_aria": "Get Luris on the App Store",
         "lang_name": "Română", "lang_code": "ro", "lang_aria": "Romanian",
         "soon": "Coming soon to the App Store", "req_soon": "For iPhone with iOS 18.0 or later.",
         "req": "Requires iPhone with iOS 18.0 or later.", "get_big": "Get Luris on the App Store",
@@ -161,7 +163,7 @@ T = {
     },
     "ro": {
         "prefix": "/ro", "home_label": "Luris, acasă", "features": "Funcții", "privacy": "Confidențialitate",
-        "questions": "Întrebări", "support": "Asistență", "get": "Descarcă Luris",
+        "questions": "Întrebări", "support": "Asistență", "guides": "Ghiduri", "get": "Descarcă Luris",
         "get_aria": "Descarcă Luris din App Store",
         "lang_name": "English", "lang_code": "en", "lang_aria": "English",
         "soon": "În curând în App Store", "req_soon": "Pentru iPhone cu iOS 18.0 sau mai nou.",
@@ -200,8 +202,11 @@ CAMPAIGN_MAX = 40
 
 
 def page_campaign(page, suffix=""):
-    """home-en, support-ro, privacy-en, 404, home-ro-hero ... for a key of PAGES."""
+    """home-en, support-ro, privacy-en, 404, home-ro-hero ... for a key of PAGES. Guide pages
+    carry their own code (guide-see-steps-en, guides-ro) because every one is an index.html."""
     info = PAGES[page]
+    if info.get("campaign"):
+        return info["campaign"] + suffix
     name = page.split("/")[-1].removesuffix(".html")
     name = "home" if name == "index" else name
     campaign = name if name == "404" else f"{name}-{info['lang']}"
@@ -224,6 +229,355 @@ MARK_PATTERNS = {
     "Live Activities": r"\bLive Activit(y|ies)\b",
     "Apple Health": r"\bApple Health\b",
 }
+
+
+# ---------------------------------------------------------------- guides
+#
+# How-to guides at /guides/<slug>/ and /<lang>/guides/<local slug>/. Sources:
+#   _tools/guides/i18n/<lang>.json   page titles, descriptions, slugs and the words around a guide
+#   _tools/guides/<lang>/<slug>.html the body of one guide, named by its English slug
+# build() writes each guide page from a shell with the same build: regions as every other page,
+# so header, footer, meta, hreflang, JSON-LD, sitemap and campaign links come from this file.
+# A guide body may use: <p class="guide-answer">, <ol class="guide-steps" data-howto="name">
+# with <li><h3>step</h3><p>text</p></li> (the HowTo in JSON-LD), and <details class="qa-item">
+# <summary>question</summary><p>answer</p></details> (the FAQPage). Links to /guides/<slug>/
+# are rewritten to the guide in the page's language when it exists.
+
+GUIDES_DIR = os.path.join(HERE, "guides")
+GUIDE_DATE = "2026-12-13"
+
+
+def load_guides():
+    """The guide texts of every language with an i18n file. A language the rest of the site is
+    not written in (no entry in T) brings its header and footer words in a "chrome" block; its
+    chrome links go to the English pages, and its language link to the English guide."""
+    data = {}
+    folder = os.path.join(GUIDES_DIR, "i18n")
+    names = sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+    langs = [lang for lang in T] + [n[:-5] for n in names if n.endswith(".json") and n[:-5] not in T]
+    for lang in langs:
+        path = os.path.join(folder, f"{lang}.json")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                data[lang] = json.load(handle)
+            if lang not in T:
+                T[lang] = dict(T["en"], **data[lang]["chrome"], prefix="", lang_name="English",
+                               lang_code="en", lang_aria="English")
+    return data
+
+
+GUIDE_DATA = load_guides()
+GUIDE_ORDER = list(GUIDE_DATA["en"]["guides"]) if "en" in GUIDE_DATA else []
+
+
+def guide_langs():
+    return [lang for lang in T if lang in GUIDE_DATA]
+
+
+def guide_index_page(lang):
+    lang = lang if lang in GUIDE_DATA else "en"
+    return ("" if lang == "en" else f"{lang}/") + "guides/index.html"
+
+
+def guide_page(slug, lang):
+    meta_ = GUIDE_DATA[lang]["guides"].get(slug)
+    if not meta_ or not os.path.exists(os.path.join(GUIDES_DIR, lang, f"{slug}.html")):
+        return None
+    return ("" if lang == "en" else f"{lang}/") + f"guides/{meta_['slug']}/index.html"
+
+
+def register_guides():
+    """Adds every guide and guides index to PAGES, so meta, JSON-LD, sitemap and validate.py
+    treat them like any other page."""
+    if not GUIDE_DATA:
+        return
+    index_alts = {lang: guide_index_page(lang) for lang in guide_langs()}
+    for lang in guide_langs():
+        data = GUIDE_DATA[lang]
+        page = guide_index_page(lang)
+        PAGES[page] = {
+            "path": "/" + page.removesuffix("index.html"), "nav": "guides", "og_type": "website",
+            "lang": lang, "alt": None, "alts": index_alts, "kind": "guides",
+            "title": data["index"]["title"], "description": data["index"]["description"],
+            "social": data["index"]["description"], "crumb": data["ui"]["crumb_guides"],
+            "campaign": f"guides-{lang}",
+        }
+    for slug in GUIDE_ORDER:
+        alts = {lang: guide_page(slug, lang) for lang in guide_langs() if guide_page(slug, lang)}
+        short = GUIDE_DATA["en"]["guides"][slug]["ct"]
+        for lang, page in alts.items():
+            g = GUIDE_DATA[lang]["guides"][slug]
+            PAGES[page] = {
+                "path": "/" + page.removesuffix("index.html"), "nav": "guides", "og_type": "article",
+                "lang": lang, "alt": None, "alts": alts, "kind": "guide", "slug": slug,
+                "title": g["title"], "description": g["description"], "social": g["description"],
+                "crumb": g["h1"], "campaign": f"guide-{short}-{lang}",
+            }
+    codes = [page_campaign(p, s) for p in PAGES for s in ("", "-cta")]
+    assert len(codes) == len(set(codes)), "campaign codes repeat"
+    assert all(len(c + "-qr") <= CAMPAIGN_MAX for c in codes), "campaign code too long"
+
+
+def guide_ui(lang):
+    return GUIDE_DATA[lang]["ui"]
+
+
+def guide_slugs(lang):
+    return [s for s in GUIDE_ORDER if guide_page(s, lang)]
+
+
+def guide_cards(lang, slugs, level):
+    data = GUIDE_DATA[lang]
+    cards = []
+    for slug in slugs:
+        g = data["guides"][slug]
+        cards.append(f'<a class="guide-card" href="{PAGES[guide_page(slug, lang)]["path"]}">'
+                     f'<{level}>{esc(g["h1"])}</{level}><p>{esc(g["card"])}</p>'
+                     f'<span class="guide-more" aria-hidden="true">{esc(data["ui"]["read"])}'
+                     '<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>')
+    return '<div class="guide-cards">\n' + "\n".join(" " * 20 + c for c in cards) + "\n" + " " * 16 + "</div>"
+
+
+def guides_teaser(lang):
+    """The guides block on the home page of a language."""
+    if lang not in GUIDE_DATA:
+        return ""
+    u = guide_ui(lang)
+    return (
+        '        <section class="section guides-teaser" id="guides" aria-labelledby="guides-title">\n'
+        '            <div class="container">\n'
+        '                <div class="section-head">\n'
+        f'                    <p class="eyebrow">{esc(u["teaser_eyebrow"])}</p>\n'
+        f'                    <h2 id="guides-title" class="section-title">{u["teaser_h2"]}</h2>\n'
+        f'                    <p>{esc(u["teaser_lede"])}</p>\n'
+        '                </div>\n'
+        f'                {guide_cards(lang, guide_slugs(lang), "h3")}\n'
+        f'                <p class="guides-all"><a class="btn btn-ghost" href="{PAGES[guide_index_page(lang)]["path"]}">'
+        f'{esc(u["teaser_all"])}</a></p>\n'
+        '            </div>\n'
+        '        </section>\n'
+    )
+
+
+def localize_guide_links(body, lang):
+    def fix(match):
+        slug, rest = match.group(1), match.group(2) or ""
+        page = guide_page(slug, lang)
+        return f'href="{PAGES[page]["path"]}{rest}"' if page else match.group(0)
+    return re.sub(r'href="/guides/([a-z0-9-]+)/(#[^"]*)?"', fix, body)
+
+
+def expand_faq(body):
+    """<details class="qa-item"><summary>Q</summary><p>A</p></details> into the home page's
+    FAQ markup, so the guide FAQ looks and reads like the one on the home page."""
+    def one(match):
+        question, answer = match.group(1).strip(), match.group(2).strip()
+        return ('<details class="qa-item">\n'
+                f'                        <summary><span>{question}</span><svg class="qa-icon" aria-hidden="true" '
+                'focusable="false"><use href="#i-plus"/></svg></summary>\n'
+                f'                        <div class="qa-body">{answer}</div>\n'
+                '                    </details>')
+    return re.sub(r'<details class="qa-item">\s*<summary>(.*?)</summary>\s*(.*?)\s*</details>', one, body, flags=re.S)
+
+
+def guide_lang_list(page):
+    info = PAGES[page]
+    u = guide_ui(info["lang"])
+    items = [f'<li><a href="{PAGES[p]["path"]}" hreflang="{code}" lang="{code}">{esc(GUIDE_DATA[code]["ui"]["lang_self"])}</a></li>'
+             for code, p in alternates(page).items() if code != info["lang"]]
+    if not items:
+        return ""
+    return (f'<nav class="guide-langs" aria-label="{esc(u["langs_aria"])}"><span>{esc(u["langs_label"])}</span>'
+            f'<ul>{"".join(items)}</ul></nav>')
+
+
+def guide_crumbs(page):
+    info = PAGES[page]
+    lang = info["lang"]
+    u = guide_ui(lang)
+    home = (T[lang]["prefix"] or "") + "/"
+    if lang not in ("en", "ro"):
+        home = "/"
+    items = [(CRUMB_HOME.get(lang, "Luris"), home)]
+    if info["kind"] == "guide":
+        items.append((u["crumb_guides"], PAGES[guide_index_page(lang)]["path"]))
+    items.append((info["crumb"], info["path"]))
+    return items
+
+
+def guide_cta(state, page):
+    info = PAGES[page]
+    lang = info["lang"]
+    u, t = guide_ui(lang), T[lang]
+    link = ""
+    if state["released"]:
+        link = (f'<a class="btn btn-primary btn-large" href="{esc(store_link(state, page_campaign(page, "-cta")))}">'
+                f'{esc(t["get_big"])}</a>')
+    return (
+        '            <section class="guide-cta glass" aria-labelledby="guide-cta-title">\n'
+        f'                <h2 id="guide-cta-title">{u["cta_h2"]}</h2>\n'
+        f'                <p>{esc(u["cta_lede"])}</p>\n'
+        f'                {link}\n'
+        f'                <p class="requirement">{esc(t["req"] if state["released"] else t["req_soon"])}</p>\n'
+        '            </section>\n'
+    )
+
+
+def guide_article(state, page):
+    info = PAGES[page]
+    lang = info["lang"]
+    u = guide_ui(lang)
+    crumbs = guide_crumbs(page)
+    crumb_html = "".join(
+        f'<li><a href="{href}">{esc(name)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{esc(name)}</li>'
+        for i, (name, href) in enumerate(crumbs))
+    head_html = (
+        f'            <nav class="crumbs" aria-label="{esc(u["crumb_aria"])}"><ol>{crumb_html}</ol></nav>\n')
+    if info["kind"] == "guides":
+        data = GUIDE_DATA[lang]["index"]
+        return (
+            head_html +
+            '            <div class="guide-head">\n'
+            f'                <h1>{esc(data["h1"])}</h1>\n'
+            f'                <p class="lede">{esc(data["lede"])}</p>\n'
+            f'                {guide_lang_list(page)}\n'
+            '            </div>\n'
+            f'                {guide_cards(lang, guide_slugs(lang), "h2")}\n'
+            + guide_cta(state, page)
+        )
+    g = GUIDE_DATA[lang]["guides"][info["slug"]]
+    with open(os.path.join(GUIDES_DIR, lang, f"{info['slug']}.html"), encoding="utf-8") as handle:
+        body = expand_faq(localize_guide_links(handle.read().strip(), lang))
+    others = [s for s in guide_slugs(lang) if s != info["slug"]]
+    return (
+        head_html +
+        '            <div class="guide-head">\n'
+        f'                <h1>{esc(g["h1"])}</h1>\n'
+        f'                <p class="guide-date">{esc(u["updated"])} <time datetime="{GUIDE_DATE}">{esc(u["date"])}</time></p>\n'
+        f'                {guide_lang_list(page)}\n'
+        '            </div>\n'
+        '            <div class="legal guide-body">\n'
+        f'{body}\n'
+        '            </div>\n'
+        + guide_cta(state, page) +
+        '            <section class="guide-related" aria-labelledby="guide-more-title">\n'
+        f'                <h2 id="guide-more-title">{esc(u["more"])}</h2>\n'
+        f'                {guide_cards(lang, others, "h3")}\n'
+        '            </section>\n'
+    )
+
+
+def guide_shell(state, page):
+    """A complete guide page with empty build: regions; render() fills them."""
+    lang = PAGES[page]["lang"]
+    regions = ["head", "meta", "jsonld"]
+    empty = lambda name, pad="    ": f"{pad}<!-- build:{name} -->\n{pad}<!-- /build:{name} -->\n"
+    return (
+        '<!DOCTYPE html>\n'
+        f'<html lang="{lang}">\n'
+        '<head>\n'
+        '    <meta charset="utf-8">\n'
+        + "".join(empty(r) for r in regions) +
+        '</head>\n'
+        '<body>\n'
+        f'    <a class="skip-link" href="#main">{esc(guide_ui(lang)["skip"])}</a>\n'
+        + empty("sprite") + empty("header") +
+        '\n'
+        '    <main id="main" class="guide-main">\n'
+        '        <article class="container guide">\n'
+        f'{guide_article(state, page)}'
+        '        </article>\n'
+        '    </main>\n'
+        '\n'
+        + empty("footer") +
+        '</body>\n'
+        '</html>\n'
+    )
+
+
+def plain_text(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+
+
+def guide_graph(state, page, markup):
+    info = PAGES[page]
+    lang = info["lang"]
+    url = page_url(page)
+    crumbs = [{"@type": "ListItem", "position": i + 1, "name": name, "item": ORIGIN + href}
+              for i, (name, href) in enumerate(guide_crumbs(page))]
+    graph = []
+    if info["kind"] == "guides":
+        graph.append({
+            "@type": "CollectionPage", "@id": url + "#page", "url": url, "name": info["title"],
+            "description": info["description"], "inLanguage": lang, "publisher": {"@id": f"{ORIGIN}/#developer"},
+            "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": page_url(guide_page(s, lang)),
+                 "name": GUIDE_DATA[lang]["guides"][s]["h1"]} for i, s in enumerate(guide_slugs(lang))]},
+        })
+    else:
+        app = {"@type": "MobileApplication", "name": "Luris", "alternateName": APP_NAME,
+               "operatingSystem": "iOS 18.0 or later", "applicationCategory": "HealthApplication",
+               "url": f"{ORIGIN}/"}
+        if state["released"]:
+            app["downloadUrl"] = f"https://apps.apple.com/app/id{APP_ID}"
+            app["installUrl"] = f"https://apps.apple.com/app/id{APP_ID}"
+        graph.append({
+            "@type": "Article", "@id": url + "#article", "headline": info["crumb"],
+            "description": info["description"], "inLanguage": lang, "datePublished": GUIDE_DATE,
+            "dateModified": GUIDE_DATE, "mainEntityOfPage": url, "image": ORIGIN + OG_IMAGE["path"],
+            "author": {"@id": f"{ORIGIN}/#developer"}, "publisher": {"@id": f"{ORIGIN}/#developer"},
+            "about": app,
+        })
+        for name, steps in re.findall(r'<ol class="guide-steps" data-howto="([^"]+)">(.*?)</ol>', markup, re.S):
+            items = []
+            for i, li in enumerate(re.findall(r"<li>(.*?)</li>", steps, re.S), 1):
+                title = re.search(r"<h3>(.*?)</h3>", li, re.S)
+                items.append({"@type": "HowToStep", "position": i, "name": plain_text(title.group(1)),
+                              "text": plain_text(re.sub(r"<h3>.*?</h3>", "", li, flags=re.S))})
+            graph.append({"@type": "HowTo", "name": html.unescape(name), "inLanguage": lang, "step": items})
+        faq = faq_entities(markup)
+        if faq:
+            graph.append({"@type": "FAQPage", "@id": url + "#faq", "inLanguage": lang, "mainEntity": faq})
+    graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+    graph.append(DEVELOPER_ORG)
+    return {"@context": "https://schema.org", "@graph": graph}
+
+
+def write_guide_shells(state):
+    for page, info in PAGES.items():
+        if info.get("kind") not in ("guide", "guides"):
+            continue
+        path = os.path.join(SITE, page)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(guide_shell(state, page))
+
+
+def write_llms_guides():
+    """The Guides block of llms.txt, rewritten from the guide list on every build."""
+    path = os.path.join(SITE, "llms.txt")
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    text = re.sub(r"\n## Guides\n.*?(?=\n## |\Z)", "", text, flags=re.S).rstrip("\n") + "\n"
+    if not GUIDE_DATA:
+        return
+    lines = ["", "## Guides", f"- [{GUIDE_DATA['en']['index']['h1']}]({page_url(guide_index_page('en'))})"]
+    lines += [f"- [{GUIDE_DATA['en']['guides'][s]['h1']}]({page_url(guide_page(s, 'en'))})" for s in guide_slugs("en")]
+    for lang in guide_langs()[1:]:
+        lines.append(f"- [{GUIDE_DATA[lang]['index']['h1']} ({GUIDE_DATA[lang]['ui']['lang_self']})]"
+                     f"({page_url(guide_index_page(lang))})")
+        lines += [f"  - [{GUIDE_DATA[lang]['guides'][s]['h1']}]({page_url(guide_page(s, lang))})" for s in guide_slugs(lang)]
+    block = "\n".join(lines[1:]) + "\n"
+    contact = text.find("\n## Contact")
+    if contact >= 0:
+        text = text[:contact].rstrip("\n") + "\n\n" + block + "\n" + text[contact:].lstrip("\n")
+    else:
+        text = text + "\n" + block
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(text)
+
+
+register_guides()
 
 
 # ---------------------------------------------------------------- state and links
@@ -373,10 +727,39 @@ def brand(lang="en"):
     )
 
 
+def alternates(page):
+    """{language: page} for every language version of a page, itself included. The legal and
+    home pages come in English and Romanian; a guide lists the languages it is written in."""
+    info = PAGES[page]
+    if "alts" in info:
+        return info["alts"]
+    if info["alt"]:
+        return {info["lang"]: page, PAGES[info["alt"]]["lang"]: info["alt"]}
+    return {}
+
+
+def switch_target(page):
+    """Where the header's language link goes: the page in T[lang]["lang_code"], or, for a
+    guide not written in that language, that language's guides index."""
+    info = PAGES[page]
+    if info["alt"]:
+        return info["alt"]
+    if info.get("kind") in ("guide", "guides"):
+        target = T[info["lang"]]["lang_code"]
+        return alternates(page).get(target) or guide_index_page(target)
+    return None
+
+
+def hreflang_pairs(alts):
+    """(hreflang, page) in site language order, then x-default on the English page."""
+    order = [code for code in T if code in alts]
+    return [(code, alts[code]) for code in order] + [("x-default", alts["en"])]
+
+
 def lang_link(page, cls="lang-switch"):
     """Plain link to the same page in the other language (no JavaScript)."""
     info = PAGES[page]
-    other = PAGES[info["alt"]]
+    other = PAGES[switch_target(page)]
     t = T[info["lang"]]
     cls_attr = f' class="{cls}"' if cls else ""
     return (f'<a{cls_attr} href="{other["path"]}" hreflang="{t["lang_code"]}" lang="{t["lang_code"]}">{t["lang_name"]}</a>')
@@ -388,13 +771,14 @@ def header(state, page):
     t = T[lang]
     p = t["prefix"]
     current = ' aria-current="page"' if nav == "support" else ""
+    on_guides = ' aria-current="page"' if nav == "guides" else ""
     campaign = page_campaign(page)
     if state["released"]:
         cta = (f'<a class="btn btn-primary btn-small" href="{esc(store_link(state, campaign))}" '
                f'aria-label="{esc(t["get_aria"])}">{t["get"]}</a>')
     else:
         cta = '<span class="soon-chip"><span class="pulse" aria-hidden="true"></span>Coming soon</span>'
-    switch = f'                {lang_link(page)}\n' if info["alt"] else ""
+    switch = f'                {lang_link(page)}\n' if switch_target(page) else ""
     return (
         '    <header class="site-header">\n'
         '        <div class="container bar">\n'
@@ -404,6 +788,7 @@ def header(state, page):
         f'                <a class="nav-wide" href="{p}/#privacy">{t["privacy"]}</a>\n'
         f'                <a class="nav-wide" href="{p}/#pro">Luris Pro</a>\n'
         f'                <a class="nav-wide" href="{p}/#questions">{t["questions"]}</a>\n'
+        f'                <a class="nav-guides" href="{PAGES[guide_index_page(lang)]["path"]}"{on_guides}>{t["guides"]}</a>\n'
         f'                <a href="{p}/support.html"{current}>{t["support"]}</a>\n'
         f'{switch}'
         f'                {cta}\n'
@@ -492,7 +877,7 @@ def footer(state, trademarks, page):
     if state["released"]:
         campaign = page_campaign(page)
         store = f'\n                        <li><a href="{esc(store_link(state, campaign))}">App Store</a></li>'
-    switch = f'\n                        <li>{lang_link(page, "")}</li>' if info["alt"] else ""
+    switch = f'\n                        <li>{lang_link(page, "")}</li>' if switch_target(page) else ""
     return (
         '    <footer class="site-footer">\n'
         '        <div class="container">\n'
@@ -507,7 +892,8 @@ def footer(state, trademarks, page):
         f'                        <li><a href="{p}/#features">{t["features"]}</a></li>\n'
         f'                        <li><a href="{p}/#privacy">{t["privacy"]}</a></li>\n'
         f'                        <li><a href="{p}/#pro">Luris Pro</a></li>\n'
-        f'                        <li><a href="{p}/#questions">{t["questions"]}</a></li>{store}{switch}\n'
+        f'                        <li><a href="{p}/#questions">{t["questions"]}</a></li>\n'
+        f'                        <li><a href="{PAGES[guide_index_page(lang)]["path"]}">{t["guides"]}</a></li>{store}{switch}\n'
         '                    </ul>\n'
         '                </nav>\n'
         '                <nav class="footer-col" aria-labelledby="footer-legal">\n'
@@ -585,20 +971,18 @@ def meta(page):
         url = page_url(page)
         image = ORIGIN + OG_IMAGE["path"]
         lines.append(f'    <link rel="canonical" href="{url}">')
-        if info["alt"]:
-            en = page if info["lang"] == "en" else info["alt"]
-            ro = info["alt"] if info["lang"] == "en" else page
-            lines += [
-                f'    <link rel="alternate" hreflang="en" href="{page_url(en)}">',
-                f'    <link rel="alternate" hreflang="ro" href="{page_url(ro)}">',
-                f'    <link rel="alternate" hreflang="x-default" href="{page_url(en)}">',
-            ]
-        alt_locale = T["en" if info["lang"] == "ro" else "ro"]["locale"]
+        alts = alternates(page)
+        if len(alts) > 1:
+            lines += [f'    <link rel="alternate" hreflang="{code}" href="{page_url(target)}">'
+                      for code, target in hreflang_pairs(alts)]
         lines += [
             f'    <meta property="og:type" content="{info["og_type"]}">',
             '    <meta property="og:site_name" content="Luris">',
             f'    <meta property="og:locale" content="{t["locale"]}">',
-            f'    <meta property="og:locale:alternate" content="{alt_locale}">',
+        ]
+        lines += [f'    <meta property="og:locale:alternate" content="{T[code]["locale"]}">'
+                  for code in alts if code != info["lang"]]
+        lines += [
             f'    <meta property="og:url" content="{url}">',
             f'    <meta property="og:title" content="{esc(info["title"])}">',
             f'    <meta property="og:description" content="{esc(info["social"])}">',
@@ -666,7 +1050,9 @@ def jsonld(state, page, markup):
     lang = info["lang"]
     t = T[lang]
     home_url = f"{ORIGIN}{t['prefix']}/"
-    if info["crumb"]:
+    if info.get("kind") in ("guide", "guides"):
+        graph = guide_graph(state, page, markup)
+    elif info["crumb"]:
         graph = {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
@@ -763,7 +1149,8 @@ def render(page, markup, state):
         "footer": footer(state, "TRADEMARKS", page),
     }
     if home:
-        fragments.update({"hero-cta": hero_cta(state, page, lang), "final-cta": final_cta(state, page, lang)})
+        fragments.update({"hero-cta": hero_cta(state, page, lang), "final-cta": final_cta(state, page, lang),
+                          "guides-teaser": guides_teaser(lang)})
     if info["path"]:
         fragments["jsonld"] = jsonld(state, page, markup)
 
@@ -800,10 +1187,9 @@ def write_sitemap():
         if not info["path"]:
             continue
         links = ""
-        if info["alt"]:
-            en = page if info["lang"] == "en" else info["alt"]
-            ro = info["alt"] if info["lang"] == "en" else page
-            for code, target in (("en", en), ("ro", ro), ("x-default", en)):
+        alts = alternates(page)
+        if len(alts) > 1:
+            for code, target in hreflang_pairs(alts):
                 links += (f'\n        <xhtml:link rel="alternate" hreflang="{code}" href="{page_url(target)}"/>')
         rows.append(f"    <url>\n        <loc>{page_url(page)}</loc>\n        <lastmod>{git_lastmod(page)}</lastmod>"
                     f"{links}\n    </url>")
@@ -816,6 +1202,7 @@ def write_sitemap():
 
 def build():
     state = load_state()
+    write_guide_shells(state)
     for page in PAGES:
         path = os.path.join(SITE, page)
         with open(path, encoding="utf-8") as handle:
@@ -826,6 +1213,7 @@ def build():
                 handle.write(out)
             print(f"updated {page}")
     write_sitemap()
+    write_llms_guides()
     print("released" if state["released"] else "pre-release: Coming soon, no App Store links")
 
 
