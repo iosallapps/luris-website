@@ -215,8 +215,8 @@ def page_campaign(page, suffix=""):
 # Apple's trademark list (apple.com/legal/intellectual-property/trademark/appletmlist.html,
 # checked 18 September 2026). The footer credits only the marks a page actually uses.
 # Game Center, Sign in with Apple and Apple Maps are not on the list, so they get no credit.
-REGISTERED_MARKS = ["Apple", "Apple Watch", "App Store", "Dynamic Island", "HealthKit", "iPad",
-                    "iPhone", "Live Activities"]
+REGISTERED_MARKS = ["Apple", "Apple Watch", "App Store", "Dynamic Island", "Face ID", "HealthKit", "iPad",
+                    "iPhone", "Live Activities", "Touch ID"]
 UNREGISTERED_MARKS = ["Apple Health"]
 MARK_PATTERNS = {
     "Apple": r"\bApple(?! Health\b| Watch\b)",
@@ -227,6 +227,8 @@ MARK_PATTERNS = {
     "iPad": r"\biPad\b",
     "iPhone": r"\biPhone\b",
     "Live Activities": r"\bLive Activit(y|ies)\b",
+    "Face ID": r"\bFace ID\b",
+    "Touch ID": r"\bTouch ID\b",
     "Apple Health": r"\bApple Health\b",
 }
 
