@@ -952,8 +952,6 @@ def head(state):
         '    <link rel="icon" href="/favicon.ico" sizes="48x48">\n'
         '    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">\n'
         '    <link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
-        '    <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>\n'
-        '    <link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>\n'
         f'    <link rel="stylesheet" href="/styles.css?v={css_version()}">\n'
     )
 
